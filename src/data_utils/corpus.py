@@ -52,8 +52,13 @@ class Corpus:
             all_text += test_text
             all_ids  += test_ids
 
-        return Dataset.from_dict({'text': all_text,
-                                  'document_id': all_ids})
+        unique = {}
+        for texts, ids in zip(all_text, all_ids):
+            for text, doc_id in zip(texts, ids):
+                unique.setdefault(doc_id, text)
+
+        return Dataset.from_dict({'text': [[text] for text in unique.values()],
+                                  'document_id': [[doc_id] for doc_id in unique]})
 
 
     def __load_data(self, base_dir) -> dict[Dataset]:
@@ -74,12 +79,15 @@ class Corpus:
         
         for key in self.ds:
             self.ds[key] = self.ds[key].rename_column(column_mapping[self.dataset_name], 'text')
+            if self.dataset_name == 'squad':  
+                self.ds[key] = self.ds[key].map(lambda row: {'text': [row['text']]})
         return self.ds
 
     def __assign_ids(self):
         q_id_counter = 0
         doc_id_counter = 0
         relevant_document_ids = {}
+        text_to_id = {}  # the same passage always gets the same id
 
         for key in self.ds:
             query_ids = []
@@ -89,8 +97,10 @@ class Corpus:
                 documents = self.ds[key]['text'][i]
                 relevant_ids = []
                 for doc in documents:
-                    relevant_ids.append(f'doc{doc_id_counter}')
-                    doc_id_counter += 1
+                    if doc not in text_to_id:
+                        text_to_id[doc] = f'doc{doc_id_counter}'
+                        doc_id_counter += 1
+                    relevant_ids.append(text_to_id[doc])
                 
                 document_ids.append(relevant_ids)
                 
@@ -101,4 +111,3 @@ class Corpus:
             self.ds[key] = self.ds[key].add_column('document_id', document_ids)
 
         return relevant_document_ids
-            
