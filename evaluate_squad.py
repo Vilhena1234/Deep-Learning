@@ -1,56 +1,43 @@
+import json
 from pathlib import Path
-from datasets import load_dataset
+
 from src.data_utils.query import Query
 from src.retrievers.random_retriever import RandomRetriever
 from src.evaluation.evaluate import evaluate_retriever, save_results
 
+ROOT = Path(__file__).resolve().parent
+
 
 def main():
 
-    # Load SQuAD validation dataset
-    dataset = load_dataset(
-        "rajpurkar/squad", split="validation"
-    )
+    with (ROOT / "data/processed/squad_dev.json").open(
+        encoding="utf-8"
+    ) as file:
+        dataset = json.load(file)
 
-    # Extract unique passages
-    unique_passages = list(dict.fromkeys(dataset["context"]))
+    corpus = dataset["corpus"]
 
-    # Assign one ID to each unique passage
-    passage_to_id = {
-        text: f"doc{i}"
-        for i, text in enumerate(unique_passages)
-    }
+    documents = [{
+        "text": list(corpus.values()),
+        "document_id": list(corpus.keys())
+    }]
 
-    # Prepare document corpus
-    documents = [
-        {
-            "text": [text],
-            "document_id": [passage_to_id[text]]
-        }
-        for text in unique_passages
-    ]
-
-    # Prepare queries and relevant document IDs
     queries = [
         Query(
-            text=row["question"],
-            id=row["id"],
+            dataset["queries"][q],
+            id=q,
             relevant_document_ids=[
-                passage_to_id[row["context"]]
+                p for p, v in rel.items() if v > 0
             ]
         )
-        for row in dataset
+        for q, rel in dataset["qrels"].items()
     ]
 
     print("Total queries:", len(queries))
-    print("Total passages:", len(documents))
+    print("Total passages:", len(corpus))
 
-    # Initialize RandomRetriever
-    model = RandomRetriever(
-        documents=documents, seed=42
-    )
+    model = RandomRetriever(documents=documents, seed=42)
 
-    # Evaluate
     scores = evaluate_retriever(
         model, queries, k_values=[1, 5, 10, 100]
     )
@@ -58,7 +45,6 @@ def main():
     for metric, value in scores.items():
         print(f"{metric}: {value:.6f}")
 
-    # Export results
     results = [{
         "dataset": "squad",
         "model": "RandomRetriever",
@@ -69,8 +55,7 @@ def main():
 
     save_results(
         results,
-        Path(__file__).resolve().parent
-        / "results/random_squad_full.csv"
+        ROOT / "results/random_squad_full.csv"
     )
 
 
