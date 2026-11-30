@@ -1,0 +1,164 @@
+
+BM25 OUTPERFORMS MODERNBERT
+
+======================================================================
+Example 1
+Query ID: q6018
+Question: financial institution wants share member break down for single member LLC
+Relevant IDs: doc15397
+BM25 rank: 1
+TF-IDF rank: 3
+ModernBERT rank: 11
+Own BERT rank: 0
+
+Relevant passage retrieved by winner:
+"What exactly would the financial institution need to see to make them   comfortable with these regulations The LLC Operating Agreement. The OA should specify the member's allocation of equity, assets, income and loss, and of course - managerial powers and signature authorities. In your case - it should say that the LLC is single-member entity and the single member has all the managerial powers and authorities - what is called ""member-managed"". Every LLC is required to have an operating agreement, although you don't necessarily have to file it with the State or record it. If you don't have your own OA, default rules will apply, depending on your State law. However, the bank will probably not take you as a customer without an explicit OA."
+
+modernbert top-ranked passage:
+You don't need to notify the IRS of new members, the IRS doesn't care (at this stage). What you do need, if you have a EIN for a single-member LLC, is to request a new EIN since your LLC is now a partnership (a different entity, from IRS perspective). From now on, you'll need to file form 1065 with the IRS in case of business related income, on which you will declare the membership distribution interests on Schedules K-1 for each member.
+
+======================================================================
+Example 2
+Query ID: q6153
+Question: Stock market vs. baseball card trading analogy
+Relevant IDs: doc15760|doc15761|doc15762
+BM25 rank: 1
+TF-IDF rank: 14
+ModernBERT rank: 12
+Own BERT rank: 0
+
+Relevant passage retrieved by winner:
+"Actually, this is a pretty good analogy to certain types of stocks, specifically tech and other ""fad"" stocks. Around the turn of the century, there were a lot of ""Bobs"" buying tech stocks (like they would baseball cards), for tech stocks' sakes. That's what drove the internet and tech stock bubbles of high valuations. At other times, the tech stocks are bought and sold mainly by ""Steve's"" for business reasons such as likely (not merely possible) future appreciation, and command a much lower valuation."
+
+modernbert top-ranked passage:
+High frequency trades are intra day. The would buy a stock for 100 and sell for 100.10 multiple times. So If you start with 100 in your broker account, you buy something [it takes 2-3 days to settle], you sell for 100.10 [it takes 2-3 days to settle]. You again buy something for 100. It is the net value of both buys and sells that you need to look at. Trading on Margin Accounts. Most brokers offer Margin Accounts. The exact leverage ratios varies. What this means is that if you start with 10 [or 15 or 25] in your broker you can buy stock of 100. Of course legally you wont own the stock unless you pay the broker balance, etc.
+
+======================================================================
+Example 3
+Query ID: q6522
+Question: Best way to make most of savings with ISA and Offset mortgage
+Relevant IDs: doc16756
+BM25 rank: 1
+TF-IDF rank: 11
+ModernBERT rank: 6
+Own BERT rank: 6
+
+Relevant passage retrieved by winner:
+"I am not a Financial Advisor, but I an tell you what I did in exactly this situation - which is pretty much what you are proposing.  I put money into the offset savings account until I had only a small amount of mortgage ""balance"" left (less than a year's worth of mortgage payments), then I set it up so that each month I did the transfer from the offset savings pot into the mortgage itself. This depleted the offset savings in line with the mortgage debt, and the interest on the two balanced out almost to zero. This was self-sustaining and meant that I kept the same margin owing over time (i.e. if I was in this situation for 5 years, for the whole 5 years I would effectively have 1 year remaining on the mortgage). Meanwhile, since I now didn't have any mortgage outgoings from my regular income, I put any spare money into ISA savings. No need to withdraw money from the mortgage to move to the ISA. The benefits of this (as opposed to just paying off the damn mortgage already) were that I kept the full liquidity of the mortgage amount - I could withdraw all the offset savings pot if I wanted to, although I would then have to have funded the mortgage payments differently, and as that liquidity went down over time I was building up other savings in parallel. It worked well for me. It almost doesn't matter what the offset mortgage rate is since you are effectively paying it off by keeping the offset savings pot so high."
+
+modernbert top-ranked passage:
+I think the key thing is flexibility - the money is not tied in with the offset mortgage. If you find a better investment, you can always take some of it out and put it towards that instead. Once it matures, if there is nothing good to reinvest in, then it can go back into the offset mortgage. Once you have had money in the offset account, even if you take it out, you have already (irreversibly) saved money on your mortgage. Right now you would be pressed to find an instant access ISA with a rate higher than 1.5%, so if you need immediate access, then the offset account seems good. On the other hand, for retirement, you might be saving longer term, and then you can get an ISA rate of 3%, currently, which may be better for a part of the money (or perhaps the upcoming Lifetime ISA with 25% yearly bonus may make sense for part of the money), if you do not need easy access to all of it. As Dilip says, this assumes you want safe investments.
+
+======================================================================
+Example 4
+Query ID: q6585
+Question: How does pre-market trading work?
+Relevant IDs: doc16905
+BM25 rank: 1
+TF-IDF rank: 3
+ModernBERT rank: 9
+Own BERT rank: 32
+
+Relevant passage retrieved by winner:
+"First of all, not all brokers allow trading during pre-market and post-market.  Some brokers only allow trading during the regular hours (9:30am - 4pm ET). Second of all, while you can place orders using limit orders and market orders during regular trading hours, you can only use limit orders during pre-market and post-market.  This is because the liquidity is much lower during pre-market and post-market, and using market orders could result in some trades filling at horrible prices.  So brokers don't allow using market orders outside of regular trading hours. Third, some brokers require you to specify that you want your order to be executed during pre-market or post-market.  For example, my broker allows me to specify either ""Day"" or ""Ext"" for my orders.  ""Day"" means I want my order to execute only during regular trading hours, and ""Ext"" means I want my order to execute at any time - pre-market, regular trading hours, or post-market. Finally, if your broker allows pre/post market trading, and you place a limit order while specifying ""Ext"", then your trade can happen in real-time during pre-market or post-market.  Per your example, if a stock is trading at $5 at 8am, and you put in a limit order (while specifying ""Ext"") to buy it at $5 at 8am, then your order will execute at that time and you will buy that stock at 8am."
+
+modernbert top-ranked passage:
+Buying stocks is like an auction. Put in the price you want to pay and see if someone is willing to sell at that price.  Thing to remember about after hours trading; There is a lot less supply so there's always a larger bid/ask price spread. That's the price brokers charge to handle the stocks they broker over and above the fee.  That means you will always pay more after the market closes. Unless it is bad news, but I don't think you want to buy when that happens. I think a lot of the after market trading is to manipulate the market. Traders drive up the price overnight with small purchases then sell their large holdings when the market opens.
+
+======================================================================
+Example 5
+Query ID: q6486
+Question: Why sometimes payable date is BEFORE the ex-dividend date?
+Relevant IDs: doc16677
+BM25 rank: 1
+TF-IDF rank: 50
+ModernBERT rank: 5
+Own BERT rank: 2
+
+Relevant passage retrieved by winner:
+Do you realise that the examples you have given are for stock splits not for dividends, that is why the date payable is before the ex-date for the split. The payments for the split occur on 30th June and the first day the stock trades with the new split is on the next trading day, being the ex-date, 1st July.
+
+modernbert top-ranked passage:
+You only have to hold the shares at the opening of the ex-dividend date to get the dividends. So you can actually sell the shares on ex-dividend date and still get the dividends. Ex-dividend date occurs before the record date and payment date, so you will get the dividend even if you sold before the record date.
+
+MODERNBERT OUTPERFORMS BM25
+
+======================================================================
+Example 1
+Query ID: q6193
+Question: Claiming mileage allowances, what are the rules/guidelines?
+Relevant IDs: doc15872
+BM25 rank: 0
+TF-IDF rank: 0
+ModernBERT rank: 1
+Own BERT rank: 1
+
+Relevant passage retrieved by winner:
+I believe so (that you can, not that you are greedy) I run my own business and, generally speaking, am 'charging' my company 40p per mile as per the quote above. I did not know about the ability to claim the shortfall, as it is not relevant to me, but it makes perfect sense and I'm sure that a phone call to HMRC will help you understand how to claim.  As for the greedy question - personally I think that laws are there for a reason (both ways) so if there's money to be claimed - there's no reason not to do so, unless of course the hassle is greater than the potential gain. One last note - not sure exactly what the rules around this are, but I know that the allowance is not applicable for one's general commute and so if you're travelling to the same place over 40% of the time for more than two years you are no longer allowed to claim these miles.
+
+bm25 top-ranked passage:
+You can file a revised W-4 with your employer claiming more allowances than you do now. More allowances means less Federal tax and (if applicable and likely with a separate form) less state tax. This doesn't affect social security and Medicare with holding, though.  That being said, US taxes are on a pay-as-you-go system. If the IRS determines that you're claiming more allowances than you're eligible for and not paying the proper taxes throughout the year, they will hit you with an underpayment penalty fee, which would likely negate the benefits of keeping that money in the first place. This is why independent contractors and self-employed people pay quarterly or estimated taxes. Depending on the employer, they may require proof of the allowances for adjustment before they accept the revised W-4.
+
+======================================================================
+Example 2
+Query ID: q6142
+Question: What are the consequences of not respecting a notice period when leaving a job?
+Relevant IDs: doc15726|doc15727|doc15728
+BM25 rank: 6
+TF-IDF rank: 1
+ModernBERT rank: 1
+Own BERT rank: 2
+
+Relevant passage retrieved by winner:
+It's provincial jurisdiction, so it can vary by province.  In Manitoba, it's different when an employee quits vs. being terminated: Quiting: Being terminated: Edit:  At least in Manitoba, according to the above link, an employer can't set different notice periods. Effective April 30, 2007, employers   cannot have alternate notice policies.   A notice policy set under the previous   legislation is not valid. The only   exclusion is a unionized workplace,   where a collective agreement has a   probationary period that is one year   or less. Ontario, on the other hand doesn't have anything legislated about resignation notice except under a couple very specific circumstances.  This leaves it open for contracts to put in place their own requirements.  In this case, you can be sued for provable losses (minus the savings from not having to pay you.)
+
+bm25 top-ranked passage:
+"Sue the friend. When you win, garnish his wages. It does not have to be by so much that it makes him quit his job, but get 75.00 per pay period to come to you. This may require the use of a private investigator but, if you want to make this ""friend"" face consequences, this is your only option. Otherwise, let it go and keep paying his bill."
+
+======================================================================
+Example 3
+Query ID: q6449
+Question: Nominal value of shares
+Relevant IDs: doc16610
+BM25 rank: 34
+TF-IDF rank: 6
+ModernBERT rank: 1
+Own BERT rank: 0
+
+Relevant passage retrieved by winner:
+They are 2 different class of shares belonging to the same company. Class A shares [par value of 0.01] have 100 voting rights per share. Class B shares [par value of 0.0002] have one voting rights.  Both are listed separately with different ISN and trade at slightly different values. The Class A at higher value than Class B which looks right as it has more voting power.
+
+bm25 top-ranked passage:
+"From The Coca-Cola Company website, section for Investors: Stock History, Issues Year 1919 Original issue -- 600,000 shares 100,000 preferred, par $100 each 500,000 common, without nominal or par value 1926 Eliminated 100,000 preferred in November. This means there were preferred shares issued in 1919. However, all preferred shares were ""eliminated"" (not sure what that means) as of 1926. There has been no subsequent reissuance of preferred shares of Coca-Cola since then. I think the company is still authorized to issue them, should they choose to do so in the future."
+
+======================================================================
+Example 4
+Query ID: q6181
+Question: Strategies for putting away money for a child's future (college, etc.)?
+Relevant IDs: doc15833|doc15834|doc15835|doc15836|doc15837|doc15838
+BM25 rank: 7
+TF-IDF rank: 5
+ModernBERT rank: 1
+Own BERT rank: 2
+
+Relevant passage retrieved by winner:
+Saving for college you have a couple of options.  529 plans are probably the best bet for most people wanting to save for their kids college education. You can put a lot of money away ~$300k and you may get a state tax deduction. The downside is if you're kid doesn't go to college you may end up eating the 10% penalty. State specific prepaid tuition plans. The upside is you know roughly the return you are going to get on your money. The downside is your kid has to go to a state school in the state you prepaid or there are likely withdrawal penalties. For the most part these really aren't that great of a deal any more.  ESAs are also an option but they only allow you to contribute $2k/year, but you have more investment options than with the 529 plans. Traditional and ROTH IRA accounts can also be used to pay for higher education. I wouldn't recommend this route in general but if you maxed out your 401k and weren't using your IRA contribution limits you could put extra money here and get more or really different flexibility than you can with a 529 account. I doubt IRA's will ever be asked for on a FAFSA which might be helpful. Another option is to save the money in a regular brokerage account. You would have more flexibility, but lower returns after taxes. One advantage to this route is if you think your kid might be borderline for financial aid a year or two before he starts college you could move this money into another investment that doesn't matter for financial aid purposes. A few words of caution, make sure you save for retirement before saving for your kids college. He can always get loans to pay for school but no one is going to give you a loan to pay for your retirement. Also be cautious with the amount of money you give your adult child, studies have shown that the more money that parents give their adult children the less successful they are compared to their peers.
+
+bm25 top-ranked passage:
+I'd suggest you keep putting money in your savings account and start investing after you land that first big job. As another answer mentioned, unless you're fortunate enough to have all of your tuition and living expenses paid for, an emergency fund is an invaluable tool for a college student. And the bigger the better. Your laptop gets stolen or your car's air conditioner (or heater) dies -- both of these things happened to me in college -- and it would have been a much bigger deal for me if I didn't have some money tucked away.
+
+======================================================================
+Example 5
+Query ID: q6184
+Question: Tax consequences of changing state residency?
+Relevant IDs: doc15845|doc15846
+BM25 rank: 6
+TF-IDF rank: 72
+ModernBERT rank: 1
+Own BERT rank: 3
+
+Relevant passage retrieved by winner:
+It also depends on where you work. If you move your home and your job then the date you establish residency in the new state is the key date. All income before that date is considered income for state 1, and all income on or after that date is income for state 2.  If there is a big  difference in income you will want to clearly establish residency because it impacts your wallet. If they had the same rates moving wouldn't impact your wallet, but it would impact each state. So make sure when going from high tax state to low tax state that you register your vehicles, register to vote, get a new drivers license... It becomes more complex if you move your home but not your job. In that case where you work might be the deciding factor. Same states have agreed that where you live is the deciding factor; in other cases it is not. For Virginia, Maryland, and DC you pay based on where you live if the two states involved are DC, MD, VA. But if you Live in Delaware and work in Virginia Virginia wants a cut of your income tax.  So before you move you need to research reciprocity for the two states. From Massachusetts information for Nonresident and Part-Year Resident Income, Exemptions, Deductions and Credits Massachusetts gross income includes items of income derived from   sources within Massachusetts. This includes income: a few questions later: Massachusetts residents and part-year residents are allowed a credit   for taxes due to any other jurisdiction. The credit is available only   on income reported and taxed on a Massachusetts return. Nonresidents   may not claim the taxes paid to other jurisdiction credit on their   Massachusetts Form 1-NR/PY. The credit is allowed for income taxes paid to: The credit is not allowed for: taxes paid to the U.S. government or a   foreign country other than Canada; city or local tax; and interest and   penalty paid to another jurisdiction. The computation is based on comparing the Massachusetts income tax on   income reported to the other jurisdiction to the actual tax paid to   the other jurisdiction; the credit is limited to the smaller of these   two numbers. The other jurisdiction credit is a line item on the tax form but you   must calculate it on the worksheet in the instruction booklet and also   enter the credit information on the Schedule OJC. So if you move your house to New Hampshire, but continue to work in Massachusetts you will owe income tax to Massachusetts  for that income even after you move and establish residency in New Hampshire.
+
+bm25 top-ranked passage:
+I am assuming you are asking for Tax purposes. In Oregon, there is a distinction between Full-Year and Partial-Year residency for Tax purposes. You are most likely considered a Partial-Year resident since you moved into the state last year. However, there are also special conditions under which you might be considered a Full-Year resident, so check out the state's tax residency rules here

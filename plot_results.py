@@ -7,6 +7,19 @@ FIGURES_DIR = RESULTS_DIR / "figures"
 
 K_VALUES = [1, 5, 10, 100]
 
+MODEL_NAMES = {
+    "RandomRetriever": "Random",
+    "TF-IDF": "TF-IDF",
+    "BM25": "BM25",
+    "own_bert_pretrained": "Own BERT (0 ep.)",
+    "own_bert_ep1": "Own BERT (1 ep.)",
+    "own_bert_ep3": "Own BERT (3 ep.)",
+    "modernbert_1epoch": "ModernBERT (1 ep.)",
+    "modernbert_finetuned": "ModernBERT (3 ep.)"
+}
+
+MODEL_ORDER = list(MODEL_NAMES)
+
 
 def load_results():
     results = []
@@ -19,7 +32,7 @@ def load_results():
 
 
 def plot_metric(rows, dataset, metric):
-    plt.figure(figsize=(8, 5))
+    plt.figure(figsize=(6, 4))
 
     for row in rows:
         values = [
@@ -31,7 +44,8 @@ def plot_metric(rows, dataset, metric):
             K_VALUES,
             values,
             marker="o",
-            label=row["model"]
+            markersize=4,
+            label=MODEL_NAMES[row["model"]]
         )
 
     plt.xscale("log")
@@ -39,45 +53,56 @@ def plot_metric(rows, dataset, metric):
     plt.xlabel("k")
     plt.ylabel(metric.capitalize())
     plt.ylim(bottom=0)
-    plt.title(f"{dataset.upper()} - {metric.capitalize()}@k")
+
+    dataset_name = "SQuAD" if dataset == "squad" else "FiQA"
+
+    plt.title(f"{dataset_name} - {metric.capitalize()}@k")
     plt.grid(alpha=0.3)
-    plt.legend()
+    plt.legend(fontsize=8)
     plt.tight_layout()
 
     plt.savefig(
         FIGURES_DIR / f"{dataset}_{metric}.png",
         dpi=300
     )
+
     plt.savefig(
-    FIGURES_DIR / f"{dataset}_{metric}.pdf",
-    bbox_inches="tight"
-)
+        FIGURES_DIR / f"{dataset}_{metric}.pdf",
+        bbox_inches="tight"
+    )
 
     plt.close()
 
 
 def plot_mrr(rows, dataset):
-    models = [row["model"] for row in rows]
+    models = [MODEL_NAMES[row["model"]] for row in rows]
     values = [float(row["mrr"]) for row in rows]
 
-    plt.figure(figsize=(8, 5))
-    bars = plt.bar(models, values, width=0.4)
-    plt.bar_label(bars, fmt="%.6f", padding=3)
-    plt.ylim(0, max(values) * 1.2 if max(values) > 0 else 1)
+    plt.figure(figsize=(6, 4))
 
-    plt.ylabel("MRR@100")
-    plt.title(f"{dataset.upper()} - MRR Comparison")
-    plt.xticks(rotation=15)
+    bars = plt.barh(models, values)
+
+    plt.bar_label(bars, fmt="%.4f", padding=3, fontsize=8)
+    plt.xlim(0, 1)
+    plt.gca().invert_yaxis()
+
+    dataset_name = "SQuAD" if dataset == "squad" else "FiQA"
+
+    plt.xlabel("MRR@100")
+    plt.title(f"{dataset_name} - MRR Comparison")
+    plt.xticks(fontsize=9)
+    plt.yticks(fontsize=9)
     plt.tight_layout()
 
     plt.savefig(
         FIGURES_DIR / f"{dataset}_mrr.png",
         dpi=300
     )
+
     plt.savefig(
-    FIGURES_DIR / f"{dataset}_mrr.pdf",
-    bbox_inches="tight"
-)
+        FIGURES_DIR / f"{dataset}_mrr.pdf",
+        bbox_inches="tight"
+    )
 
     plt.close()
 
@@ -98,6 +123,8 @@ def main():
         if not rows:
             print(f"No results found for {dataset}")
             continue
+
+        rows.sort(key=lambda row: MODEL_ORDER.index(row["model"]))
 
         plot_metric(rows, dataset, "precision")
         plot_metric(rows, dataset, "recall")
