@@ -1,0 +1,5 @@
+model_a,model_b,total_queries,wins,wins_percent,losses,losses_percent,ties,ties_percent
+bm25,modernbert,648,272,41.98,194,29.94,182,28.09
+bm25,own_bert,648,334,51.54,154,23.77,160,24.69
+bm25,tfidf,648,363,56.02,94,14.51,191,29.48
+modernbert,own_bert,648,301,46.45,164,25.31,183,28.24
