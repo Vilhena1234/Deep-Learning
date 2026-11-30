@@ -256,6 +256,7 @@ data/processed/
 # Model checkpoints and indexes
 checkpoints/
 indexes/
+index/
 
 # Experiment logs
 logs/
