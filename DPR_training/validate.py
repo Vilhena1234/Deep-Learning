@@ -1,5 +1,5 @@
 import sys
-import json 
+import json
 from pathlib import Path
 import random
 import torch
@@ -9,7 +9,7 @@ from bert import load_ds, splitter, create_batch, build_targets, encoder
 
 
 def encode_all(texts, tokenizer, model, batch_size=32):
-    
+
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
     chunks = []
     with torch.no_grad():
@@ -18,7 +18,7 @@ def encode_all(texts, tokenizer, model, batch_size=32):
             chunks.append(encoder([texts[i] for i in idx], tokenizer, model))
     sorted_vecs = torch.cat(chunks)
     vecs = torch.empty_like(sorted_vecs)
-    vecs[order] = sorted_vecs         
+    vecs[order] = sorted_vecs
     return vecs
 
 
@@ -31,9 +31,9 @@ def evaluate_retrieval(dataset, question_ids, tokenizer, model, batch_size=32, k
 
     q_vecs = encode_all(questions, tokenizer, model, batch_size)
     p_vecs = encode_all(passages, tokenizer, model, batch_size)
-    scores = q_vecs @ p_vecs.T                             
-    gold = scores.gather(1, targets.unsqueeze(1))          
-    ranks = (scores > gold).sum(dim=1) + 1                 
+    scores = q_vecs @ p_vecs.T
+    gold = scores.gather(1, targets.unsqueeze(1))
+    ranks = (scores > gold).sum(dim=1) + 1
 
     metrics = {f"recall@{k}": (ranks <= k).float().mean().item() for k in ks}
     metrics.update({f"precision@{k}": metrics[f"recall@{k}"] / k for k in ks})

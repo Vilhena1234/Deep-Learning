@@ -17,7 +17,7 @@ def evaluate(retriever, queries, qrels):
     question_ids = list(queries)
     results = retriever.TopK([queries[q] for q in question_ids], k=max(KS))
     totals = {f"precision@{k}": 0.0 for k in KS} | {f"recall@{k}": 0.0 for k in KS} | {"mrr": 0.0}
-  
+
     for q, ranked in zip(question_ids, results):
         relevant = {d for d, value in qrels[q].items() if value > 0}
         hits = [documents[j].GetId() in relevant for j, _ in ranked]

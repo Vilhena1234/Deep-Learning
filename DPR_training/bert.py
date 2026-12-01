@@ -2,7 +2,7 @@ import torch
 from transformers import get_linear_schedule_with_warmup
 import json
 from pathlib import Path
-import torch.nn.functional as F 
+import torch.nn.functional as F
 import random
 import time
 import sys
@@ -29,11 +29,11 @@ qrels[question ID]    relevant passage IDs and scores
 def load_ds():
     project_folder = Path(__file__).resolve().parent.parent
     dataset_path = project_folder/"data"/"processed"/"squad_train.json"
-    
+
     with dataset_path.open(encoding="utf-8") as file:
         dataset = json.load(file)
     #question ids
-    
+
     return dataset
 
 def create_batch(dataset,question_ids):
@@ -61,7 +61,7 @@ def create_batch(dataset,question_ids):
         dataset["corpus"][passage_id]
         for passage_id in passage_ids
     ]
-    
+
     return questions, passages, passage_ids
     #data gathering end
 #splitting ds to by passage for train and validation
@@ -75,7 +75,7 @@ def splitter(dataset, validation_percent=0.1, seed = 37):
         ]
         if len(positive_ids) !=1:
             raise ValueError("1 pos passage expected")
-        
+
         passage_id = positive_ids[0]
         if passage_id not in tv_groups:
             tv_groups[passage_id] = []
@@ -100,7 +100,7 @@ def splitter(dataset, validation_percent=0.1, seed = 37):
             valid_ids.extend(question_id)
         else:
             train_ids.extend(question_id)
-    
+
     return valid_ids, train_ids
 #encoder
 def encoder(texts, tokenizer, model):
@@ -125,13 +125,13 @@ def build_targets(question_ids, passage_ids, qrels, device):
             for column, passage_id in enumerate(passage_ids)
         }
     #connecting passage ID to the score columns p_to_col["train_d2"] ->2
-        
+
     target_cols =[]
     for question_id in question_ids:
         pos_p_ids = [
             passage_id
             for passage_id,relevance in qrels[question_id].items()
-            if relevance > 0 
+            if relevance > 0
         ]
         if len(pos_p_ids) != 1:
             raise ValueError("question does not have positive passage")
@@ -144,7 +144,7 @@ def build_targets(question_ids, passage_ids, qrels, device):
             target_cols,
             dtype=torch.long,
             device=device,
-    
+
         )
     return targets
 #how well the model at the time retrives the correct passage
@@ -170,7 +170,7 @@ def train_step(questions,passages,targets,tokenizer,model,optimizer):
     q_vecs = encoder(questions,tokenizer,model)
     pass_vecs = encoder(passages,tokenizer,model)
     scores = q_vecs @ pass_vecs.T
-    
+
     loss = F.cross_entropy(scores,targets)
 
     if not torch.isfinite(loss).item():
@@ -208,20 +208,20 @@ def main():
             /"checkpoints"
             /run_name
             )
-       
+
     model, tokenizer = load_encoder(source_model, pooling_type)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
     print("Device used:",device)
-    
+
     model.eval()
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5)
 
     dataset =load_ds()
     valid_ids, train_ids = splitter(dataset)
     batch_size = 16
-    
+
     num_epoch = 3
     train_limit = None
     train_copy = train_ids.copy()
@@ -238,7 +238,7 @@ def main():
         optimizer,
         num_warmup_steps= int(0.1 * total_steps),
         num_training_steps=total_steps,
-    ) 
+    )
 
     print("questions:", len(train_copy), "steps/epoch:", steps_in_epoch, "total:", total_steps)
     skipped = 0
@@ -263,7 +263,7 @@ def main():
                     dataset["qrels"],
                     device=next(model.parameters()).device,
                 )
-            
+
             lr_now = scheduler.get_last_lr()[0]
 
             train_loss = train_step(
@@ -272,7 +272,7 @@ def main():
             scheduler.step()
             step +=1
             print(f"epoch {epoch} Step {step}: training loss={train_loss:.6f}, lr={lr_now:.2e}")
-            
+
         """
         print("questions:", len(questions))
         print("passages:",len(passages))
@@ -285,13 +285,13 @@ def main():
         if device == "cuda":
             print("peak GPU memory:", torch.cuda.max_memory_allocated() / 1e9, "GB")
 
-        
+
         epoch_save = output_dir / f"epoch_{epoch}"
         save_encoder(model, tokenizer, epoch_save)
 
         print(f"Saved epoch {epoch} to {epoch_save}   (skipped batches so far: {skipped})")
-    
-    
+
+
     """
     print("Question vectors:", question_vectors.shape)
     print("Passage vectors:", passage_vectors.shape)"""
@@ -309,7 +309,7 @@ def main():
 
 
    for row, question_id in enumerate(question_ids):
-    
+
         best_position = scores[row].argmax().item()
         predicted_id = passage_ids[best_position]
 
